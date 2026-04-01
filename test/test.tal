@@ -1,0 +1,13 @@
+#30 printdec
+BRK
+
+@printdec ( num -- )
+DUP #0a DIVk #00 EQU ?{
+    DIVk printdec
+}
+DIV #0a MUL SUB decchar
+JMP2r
+
+@decchar ( num -- )
+LIT "0 ADD #18 DEO
+JMP2r
